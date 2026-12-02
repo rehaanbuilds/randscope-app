@@ -1,0 +1,54 @@
+{% extends "auth_layout.html" %}
+
+{% block title %}
+    Sign Up
+{% endblock %}
+
+{% block page_class %}
+    signup-page
+{% endblock %}
+
+{% block heading %}
+    Get Started with Rand<span class="highlight">scope</span> today
+    and take your budget tracking to the next level!
+{% endblock %}
+
+{% block form_content%}
+    <form action="/signup" method="post">
+        <div id="first-name">
+            <label for="firstname">First Name *</label>
+            <input type="text" id="firstname" name="firstname" placeholder="John" required>
+        </div>
+
+        <div id="last-name">
+            <label for="lastname">Last Name *</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Doe" required>
+        </div>
+
+        <div id="e-mail">
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com" required>
+        </div>
+
+        <div id="phone">
+            <label for="phone-input">Phone Number &#40;optional&#41;</label>
+            <input type="tel" id="phone-input" name="phone" pattern="^(?:(?:0|\+27 )[6-8][0-9] [0-9]{3} [0-9]{4}|(?:0|\+27)[6-8][0-9]{8})$" placeholder="078 123 4567">
+        </div>
+                    
+        <div id="password">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>
+                    
+        <div id="confirm-password">
+            <label for="confirmation">Confirm Password *</label>
+            <input type="password" id="confirmation" name="confirmation" placeholder="Confirm Password" required>
+        </div>
+
+        <div class="button">
+            <button type="submit">Create Account</button>
+        </div>
+    </form>
+
+    <p>Already have an account? <a href="{{ url_for('login') }}">Log In</a></p>
+{% endblock %}

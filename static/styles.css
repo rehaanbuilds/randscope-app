@@ -1,0 +1,162 @@
+:root {
+    --primary-blue: #173F68;
+    --gold: #D6AA50;
+    --charcoal: #263648;
+    --sky-blue: #4A9BDF;
+    --background: #F7FAFE;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 400;
+}
+
+/* Apology page */
+
+.apology-page {
+    height: 100vh;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background);
+}
+
+/* Shared styles between Sign-Up and Login forms */
+
+.auth-page .container {
+    height: 100%;
+    width: 100%;
+    background-color: var(--background);
+    display: flex;
+}
+
+.auth-page .background {
+    width: 800px;
+}
+
+.auth-page .background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0px 50px 50px 0px;
+}
+
+.auth-page .content {
+    padding: 50px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 100px;
+}
+
+.auth-page .heading {
+    width: 900px;
+    color: #173F68;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.auth-page .highlight {
+    color: var(--gold);
+}
+
+.auth-page form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 40px;
+    max-width: 900px;
+}
+
+.auth-page form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: calc(50% - 20px);
+}
+
+.auth-page label {
+    color: var(--charcoal);
+    font-size: 20px;
+}
+
+.auth-page input {
+    height: 50px;
+    width: 100%;
+    padding: 10px 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid var(--primary-blue);
+}
+
+.auth-page .button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.auth-page button[type="submit"] {
+    background-color: var(--primary-blue);
+    padding: 20px 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--background);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.auth-page button[type="submit"]:hover {
+    background-color: var(--charcoal);
+}
+
+.auth-page button[type="submit"]:active {
+    background-color: var(--gold);
+}
+
+.auth-page p {
+    margin-top: 40px;
+    font-size: 20px;
+    color: var(--charcoal);
+}
+
+.auth-page a {
+    color: var(--sky-blue);
+}
+
+.auth-page a:hover {
+    text-decoration: none;
+}
+
+.auth-page input:user-invalid {
+    border: 2px solid tomato;
+}
+
+.auth-page input:user-valid {
+    border: 2px solid #16866A;
+}
+
+.auth-page #phone-input:placeholder-shown {
+    border: 2px solid var(--primary-blue);
+}
+
+.auth-page input:focus, #phone-input:focus {
+    outline: none;
+    border: 2px solid var(--gold);
+}
+
+
+/* Login form */
+.login-page form > div {
+    width: 100%;
+}

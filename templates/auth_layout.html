@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randscope | {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body class="auth-page {% block page_class %}{% endblock %}">
+    <div class="container">
+        <div class="background">
+            <img src="static/Randscope_background.png" alt="Randscope Background Image">
+        </div>
+        
+        <div class="content">
+            <h1 class="heading">
+                {% block heading %}{% endblock%}
+            </h1>
+
+            <div class="form-container">
+                {% block form_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

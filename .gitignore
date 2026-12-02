@@ -3,3 +3,6 @@
 
 # Local database
 randscope.db
+
+__pycache__/
+flask_session/

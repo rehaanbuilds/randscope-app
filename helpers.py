@@ -1,7 +1,9 @@
 import requests
+import re
 
 from flask import redirect, render_template, session
 from functools import wraps
+from email_validator import validate_email, EmailNotValidError
 
 
 def apology(message, code=400):
@@ -41,3 +43,14 @@ def login_required(f):
         return f(*args, **kwargs)
 
     return decorated_function
+
+def check_email(email):
+    try:
+        return validate_email(email, check_deliverability=False).normalized
+    except EmailNotValidError:
+        return None
+
+
+def check_phone(phone):
+    pattern = r"^(?:(?:0|\+27 )[6-8][0-9] [0-9]{3} [0-9]{4}|(?:0|\+27)[6-8][0-9]{8})$"
+    return bool(re.fullmatch(pattern, phone.strip()))

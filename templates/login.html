@@ -1,11 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Randscope | Login</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "auth_layout.html" %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block page_class %}
+    login-page
+{% endblock %}
+
+{% block heading %}
+    Welcome back to Rand<span class="highlight">scope</span>
+{% endblock %}
+
+{% block form_content%}
+    <form action="/login" method="post">
+        <div id="e-mail">
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" placeholder="johndoe@gmail.com" required>
+        </div>
+
+        <div id="password">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>    
+
+        <div class="button">
+            <button type="submit">Log In</button>
+        </div>
+    </form>
+
+     <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+{% endblock %}

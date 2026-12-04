@@ -8,6 +8,8 @@
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 h1, h2, h3, h4, h5, h6, p {
@@ -16,9 +18,16 @@ h1, h2, h3, h4, h5, h6, p {
 
 body {
     height: 100vh;
-    margin: 0;
-    font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-weight: 400;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    object-fit: cover;
 }
 
 /* Apology page */
@@ -68,7 +77,7 @@ body {
     font-weight: 700;
 }
 
-.auth-page .highlight {
+.highlight {
     color: var(--gold);
 }
 
@@ -159,4 +168,110 @@ body {
 /* Login form */
 .login-page form > div {
     width: 100%;
+}
+
+/* Layout template */
+
+.app-page .container {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: 1fr 5fr;
+    height: 100vh;
+}
+
+.app-page .icon {
+    height: 25px;
+    width: 25px;
+}
+
+.app-page .sidebar {
+    background-color: var(--primary-blue);
+    padding: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    grid-row: 1 / -1;
+
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    row-gap: 60px;
+}
+
+.app-page .sidebar-logo {
+    height: 50px;
+    width: 50px;
+    color: white;
+}
+
+.app-page .sidebar-icon {
+    height: 30px;
+    width: 30px;
+    color: white;
+}
+
+.app-page .logo, 
+.app-page .nav-button {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.app-page .main-nav, 
+.app-page .bottom-nav {
+    display: grid;
+    grid-auto-rows: max-content;
+    gap: 30px;
+}
+
+.app-page .bottom-nav {
+    align-self: end;
+}
+
+.app-page .header {
+    display: flex;
+    align-items: center;
+    padding: 20px 50px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.app-page .header-welcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.app-page .welcome-left {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.app-page .welcome-actions {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    align-items: center;
+    justify-content: end;
+    gap: 25px;
+}
+
+.app-page .welcome-actions button {
+    background-color: var(--primary-blue);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 999px;
+}
+
+.app-page .main-content {
+    background-color: var(--background);
+    grid-column: 2;
+    padding: 30px 20px;
+}
+
+.app-page .main-content p{
+    color: var(--charcoal);
 }

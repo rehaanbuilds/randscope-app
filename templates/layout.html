@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic/assets.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="static/styles.css">
+    
+    <title>Randscope | {% block title %}{% endblock %}</title>
+</head>
+<body class="app-page">
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="top-nav">
+                <a class="logo">
+                    <img src="static/assets/randscope_logo.png" alt="Logo" class="sidebar-logo">
+                    <h1>Rand<span class="highlight">scope</span></h1>
+                </a>
+            </div>
+
+            <div class="main-nav">
+                <a class="nav-button">
+                    <img src="static/assets/view-dashboard.svg" alt="Dashboard Icon" class="sidebar-icon">
+                    <p>Dashboard</p>
+                </a>
+
+                <a class="nav-button">
+                    <img src="static/assets/file-arrow-left-right.svg" alt="Transactions Icon" class="sidebar-icon">
+                    <p>Transactions</p>
+                </a>
+
+                <a class="nav-button">
+                    <img src="static/assets/cash-fast.svg" alt="Budget Icon" class="sidebar-icon">
+                    <p>Budget</p>
+                </a>
+            </div>
+
+            <div class="bottom-nav">
+                <a class="nav-button">
+                    <img src="static/assets/cog.svg" alt="Settings Icon" class="sidebar-icon">
+                    <p>Settings</p>
+                </a>
+
+                <a class="nav-button">
+                    <img src="static/assets/logout.svg" alt="Logout Icon" class="sidebar-icon">
+                    <p>Log Out</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="header-welcome">
+                <div class="welcome-left">
+                    <div class="welcome-text">
+                        <h1>{% block page_heading %}{% endblock %}</h1>
+                    </div>
+                </div>
+
+                <div class="welcome-actions">
+                    {% block header_actions %}{% endblock %}
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            {% block main %}{% endblock %}
+        </div>
+
+    </div>
+</body>
+</html>

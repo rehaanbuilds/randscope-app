@@ -211,6 +211,8 @@ img {
 
 .app-page .logo, 
 .app-page .nav-button {
+    text-decoration: none;
+    color: white;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -239,6 +241,7 @@ img {
 .app-page .header-welcome {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    flex: 1;
 }
 
 .app-page .welcome-left {
@@ -268,10 +271,70 @@ img {
 
 .app-page .main-content {
     background-color: var(--background);
-    grid-column: 2;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
     padding: 30px 20px;
 }
 
 .app-page .main-content p{
     color: var(--charcoal);
+}
+
+/* Dashboard */
+
+.app-page .section-title {
+    color: var(--charcoal);
+}
+
+.app-page .metrics {
+    grid-row: 1 / -1;
+}
+
+.app-page .metrics, .app-page .transactions {
+    display: grid;
+    grid-template-rows: max-content 1fr;
+    row-gap: 15px;
+}
+
+.app-page .metrics-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+.app-page .metric-card:last-child {
+    grid-column: 1 / 3;
+}
+
+.app-page .metric-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 8px solid var(--gold);
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.app-page .metric-card h3 {
+    color: var(--charcoal);
+    font-weight: 700;
+}
+
+.app-page .metric-description {
+    color: #788493;
+}
+
+.app-page .transactions-content {
+    background-color: white;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 15px;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
 }

@@ -17,24 +17,24 @@
 
         <div class="sidebar">
             <div class="top-nav">
-                <a class="logo">
+                <a class="logo" href="{{ url_for('index') }}">
                     <img src="static/assets/randscope_logo.png" alt="Logo" class="sidebar-logo">
                     <h1>Rand<span class="highlight">scope</span></h1>
                 </a>
             </div>
 
             <div class="main-nav">
-                <a class="nav-button">
+                <a class="nav-button" href="{{ url_for('index') }}">
                     <img src="static/assets/view-dashboard.svg" alt="Dashboard Icon" class="sidebar-icon">
                     <p>Dashboard</p>
                 </a>
 
-                <a class="nav-button">
+                <a class="nav-button" href="{{ url_for('transactions') }}">
                     <img src="static/assets/file-arrow-left-right.svg" alt="Transactions Icon" class="sidebar-icon">
                     <p>Transactions</p>
                 </a>
 
-                <a class="nav-button">
+                <a class="nav-button" href="{{ url_for('budget') }}">
                     <img src="static/assets/cash-fast.svg" alt="Budget Icon" class="sidebar-icon">
                     <p>Budget</p>
                 </a>

@@ -3,3 +3,86 @@
 {% block title %}
     Dashboard
 {% endblock %}
+
+{% block page_heading %}
+    Dashboard
+{% endblock %}
+
+{% block header_actions %}
+    <button>+ Add Transaction</button>
+{% endblock %}
+
+{% block main %}
+    <div class="metrics">
+        <h2 class="section-title">Your Metrics</h2>
+
+        <div class="metrics-content">
+
+            <div class="metric-card">
+                <h3>TOTAL INCOME</h3>
+                <p>{{ income }}</p>
+                <p class="metric-description">This month</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>TOTAL EXPENSES</h3>
+                <p>{{ expenses }}</p>
+                <p class="metric-description">This month</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>REMAINING BALANCE</h3>
+                <p>{{ balance }}</p>
+                <p class="metric-description">Income minus expenses</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>MONTHLY BUDGET</h3>
+                <p>{{ budget_limit }}</p>
+                <p class="metric-description">Spending limit</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>BUDGET REMAINING</h3>
+                <p>{{ budget_remaining }}</p>
+                <p class="metric-description">This month</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="transactions">
+        <h2 class="section-title">Recent Transactions</h2>
+
+        <div class="transactions-content">
+
+            <div class="transaction-card">
+                <h3>{{ transaction }}</h3>
+                <p>{{ transaction_amount }}</p>
+            </div>
+
+            <div class="transaction-card">
+                <h3>{{ transaction }}</h3>
+                <p>{{ transaction_amount }}</p>
+            </div>
+
+            <div class="transaction-card">
+                <h3>{{ transaction }}</h3>
+                <p>{{ transaction_amount }}</p>
+            </div>
+
+            <div class="transaction-card">
+                <h3>{{ transaction }}</h3>
+                <p>{{ transaction_amount }}</p>
+            </div>
+
+            <div class="transaction-card">
+                <h3>{{ transaction }}</h3>
+                <p>{{ transaction_amount }}</p>
+            </div>
+
+        </div>
+
+        <a href="transactions.html">View All</a>
+    </div>
+{% endblock %}

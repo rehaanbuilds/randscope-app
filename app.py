@@ -108,3 +108,15 @@ def signup():
 @login_required
 def index():
     return render_template("index.html")
+
+
+@app.route("/transactions")
+@login_required
+def transactions():
+    return render_template("transactions.html")
+
+
+@app.route("/budget")
+@login_required
+def budget():
+    return render_template("budget.html")

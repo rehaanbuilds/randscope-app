@@ -7,5 +7,5 @@ openButton.addEventListener("click", () => {
 });
 
 closeButton.addEventListener("click", () => {
-    dialog.close;
+    dialog.close();
 });

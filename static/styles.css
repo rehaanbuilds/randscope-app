@@ -356,13 +356,95 @@ table td {
     vertical-align: middle;
 }
 
-dialog {
+/* Transaction Dialog */
+
+
+#transaction-dialog {
+    width: min(90%, 480px);
     border: none;
     border-radius: 12px;
     padding: 30px;
     margin: auto;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
+#transaction-dialog h2 {
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+}
+
+#transaction-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.transaction-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.transaction-field label {
+    color: var(--charcoal);
+    font-weight: 600;
+}
+
+.transaction-field input,
+.transaction-field select {
+    width: 100%;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #D5DDE7;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: white;
+}
+
+.transaction-field input:focus,
+.transaction-field select:focus {
+    outline: none;
+    border: 2px solid gold;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.dialog-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#submit-button {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+#close-dialog {
+    background-color: #E9EEF4;
+    color: var(--charcoal);
+}
+
+#submit-button:hover {
+    background-color: var(--charcoal);
+}
+
+#submit-button:active {
+    background-color: var(--gold);
+}
+
+#close-dialog:hover {
+    background-color: #D5DDE7;
+}
+
+#transaction-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
 }

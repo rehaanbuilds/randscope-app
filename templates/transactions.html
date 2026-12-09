@@ -43,46 +43,63 @@
         <h2>Add Transaction</h2>
 
         <form action="{{ url_for('transactions') }}" method="post">
-            <label for="description">Description</label>
-            <input type="text" name="description" id="description" required>
+            <div class="transaction-field">
+                <label for="description">Description</label>
+                <input type="text" name="description" id="description" required>
+            </div>
 
-            <label for="type">Type</label>
-            <select name="type" id="type" required>
-                <option value="">--Please select a transaction type--</option>
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
+            <div class="transaction-field">
+                <label for="type">Type</label>
+                <select name="type" id="type" required>
+                    <option value="">-- Please select a transaction type --</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
 
-            <label for="amount">Amount</label>
-            <input type="number" name="amount" id="amount" min="0.01" step="0.01" required>
+            <div class="transaction-field">
+                <label for="amount">Amount</label>
+                <input type="number" name="amount" id="amount" min="0.01" step="0.01" required>
+            </div>
 
-            <label for="category">Category</label>
-            <select name="category" id="category" required>
-                <option value="">--Please select a category--</option>
-                <optgroup label="Income">
-                    <option value="salary">Salary</option>
-                    <option value="freelance">Freelance</option>  
-                    <option value="business">Business</option>  
-                    <option value="other">Other</option>  
-                </optgroup>
+            <div class="transaction-field">
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="">-- Please select a category --</option>
+                    <optgroup label="Income">
+                        <option value="salary">Salary</option>
+                        <option value="freelance">Freelance</option>  
+                        <option value="business">Business</option>  
+                        <option value="other">Other</option>  
+                    </optgroup>
 
-                <optgroup label="Expense">
-                    <option value="groceries">Groceries</option>
-                    <option value="transport">Transport</option>
-                    <option value="entertainment">Entertainment</option>
-                    <option value="utilities">Utilities</option>
-                    <option value="shopping">Shopping</option>
-                    <option value="healthcare">Healthcare</option>
-                    <option value="business">Business</option>
-                    <option value="other">Other</option>
-                </optgroup>         
-            </select>
+                    <optgroup label="Expense">
+                        <option value="groceries">Groceries</option>
+                        <option value="transport">Transport</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="business">Business</option>
+                        <option value="other">Other</option>
+                    </optgroup>         
+                </select>
+            </div>
 
-            <label for="date">Date</label>
-            <input type="date" name="date" id="date" required>
-            <button type="submit" id="submit-button">Add Transaction</button>
+            <div class="transaction-field">
+                <label for="date">Date</label>
+                <input type="date" name="date" id="date" required>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" id="close-dialog">Cancel</button>
+                <button type="submit" id="submit-button">Add Transaction</button>
+            </div>
+            
         </form>
-
-        <button type="button" id="close-dialog">Cancel</button>
     </dialog>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 {% endblock %}

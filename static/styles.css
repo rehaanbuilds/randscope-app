@@ -271,9 +271,6 @@ img {
 
 .app-page .main-content {
     background-color: var(--background);
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
     padding: 30px 20px;
 }
 
@@ -282,6 +279,12 @@ img {
 }
 
 /* Dashboard */
+
+.app-page .main-content.dashboard-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
 
 .app-page .section-title {
     color: var(--charcoal);
@@ -325,7 +328,7 @@ img {
     font-weight: 700;
 }
 
-.app-page .metric-description {
+.app-page .main-content p.metric-description {
     color: #788493;
 }
 
@@ -337,4 +340,29 @@ img {
     border-radius: 8px;
     padding: 30px;
     box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Transactions */
+
+table {
+    background-color: transparent;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+table th,
+table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 30px;
+    margin: auto;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
 }

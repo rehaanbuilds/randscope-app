@@ -12,6 +12,10 @@
     <button>+ Add Transaction</button>
 {% endblock %}
 
+{% block main_content_class %}
+    dashboard-layout
+{% endblock %}
+
 {% block main %}
     <div class="metrics">
         <h2 class="section-title">Your Metrics</h2>
@@ -83,6 +87,6 @@
 
         </div>
 
-        <a href="transactions.html">View All</a>
+        <a href="{{ url_for('transactions') }}">View All</a>
     </div>
 {% endblock %}

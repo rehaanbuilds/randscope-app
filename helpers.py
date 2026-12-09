@@ -54,3 +54,6 @@ def check_email(email):
 def check_phone(phone):
     pattern = r"^(?:(?:0|\+27 )[6-8][0-9] [0-9]{3} [0-9]{4}|(?:0|\+27)[6-8][0-9]{8})$"
     return bool(re.fullmatch(pattern, phone.strip()))
+
+def zar(value):
+    return f"R{value:,.2f}"

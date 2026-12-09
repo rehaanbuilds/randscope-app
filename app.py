@@ -5,10 +5,13 @@ from flask import Flask, flash, redirect, render_template, request, session
 from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from helpers import apology, login_required, check_email, check_phone
+from helpers import apology, login_required, check_email, check_phone, zar
 
 # Configure application
 app = Flask(__name__)
+
+# Filter
+app.jinja_env.filters["zar"] = zar
 
 # Configure session to use filesystem
 app.config["SESSION_PERMANENT"] = False
@@ -110,7 +113,7 @@ def index():
     return render_template("index.html")
 
 
-@app.route("/transactions")
+@app.route("/transactions", methods=["GET", "POST"])
 @login_required
 def transactions():
     return render_template("transactions.html")

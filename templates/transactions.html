@@ -8,6 +8,81 @@
     Transactions
 {% endblock %}
 
-{% block main %}
+{% block header_actions %}
+    <button type="button" id="add-transaction">+ Add Transaction</button>
+{% endblock %}
 
+{% block main %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th colspan="2"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.description }}</td>
+                    <td>{{ row.category }}</td>
+                    <td>{{ row.type }}</td>
+                    <td>{{ row.amount | zar }}</td>
+                    <td><button>Edit</button></td>
+                    <td><button>Delete</button></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <dialog id="transaction-dialog">
+        <h2>Add Transaction</h2>
+
+        <form action="{{ url_for('transactions') }}" method="post">
+            <label for="description">Description</label>
+            <input type="text" name="description" id="description" required>
+
+            <label for="type">Type</label>
+            <select name="type" id="type" required>
+                <option value="">--Please select a transaction type--</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label for="amount">Amount</label>
+            <input type="number" name="amount" id="amount" min="0.01" step="0.01" required>
+
+            <label for="category">Category</label>
+            <select name="category" id="category" required>
+                <option value="">--Please select a category--</option>
+                <optgroup label="Income">
+                    <option value="salary">Salary</option>
+                    <option value="freelance">Freelance</option>  
+                    <option value="business">Business</option>  
+                    <option value="other">Other</option>  
+                </optgroup>
+
+                <optgroup label="Expense">
+                    <option value="groceries">Groceries</option>
+                    <option value="transport">Transport</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="business">Business</option>
+                    <option value="other">Other</option>
+                </optgroup>         
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" name="date" id="date" required>
+            <button type="submit" id="submit-button">Add Transaction</button>
+        </form>
+
+        <button type="button" id="close-dialog">Cancel</button>
+    </dialog>
 {% endblock %}

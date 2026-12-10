@@ -266,7 +266,7 @@ img {
     font-weight: bold;
     padding: 12px 40px;
     border: none;
-    border-radius: 999px;
+    border-radius: 8px;
 }
 
 .app-page .main-content {
@@ -473,4 +473,117 @@ table td {
 
 #transaction-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Budget */
+
+.app-page .budget-page {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 25px;
+}
+
+.app-page .budget-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.app-page .budget-stat-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 8px solid var(--gold);
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.app-page .budget-stat-card h3 {
+    color: var(--charcoal);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.app-page .budget-stat-card p {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.app-page .budget-stat-card span {
+    font-size: 14px;
+    color: #788493;
+}
+
+.app-page .budget-progress-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 8px;
+    border-left: 8px solid var(--gold);
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.app-page .budget-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-page .budget-progress-header span {
+    color: var(--sky-blue);
+    font-weight: 700;
+}
+
+.app-page .budget-progress-amount h3 {
+    color: var(--charcoal);
+    font-size: 32px;
+}
+
+.app-page .budget-progress-amount p {
+    color: #788493;
+    margin-top: 5px;
+}
+
+.app-page .budget-progress-track {
+    height: 14px;
+    width: 100%;
+    background-color: #E9EEF4;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.app-page .budget-progress-fill {
+    height: 100%;
+    background-color: var(--sky-blue);
+    border-radius: 999px;
+}
+
+.app-page .budget-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #788493;
+    font-size: 13px;
+    margin-top: -15px;
+}
+
+.app-page .budget-remaining {
+    border-top: 1px solid #E9EEF4;
+    padding-top: 20px;
+}
+
+.app-page .budget-remaining span {
+    color: #788493;
+    font-size: 14px;
+}
+
+.app-page .budget-remaining h3 {
+    color: var(--primary-blue);
+    font-size: 26px;
+    margin-top: 8px;
 }

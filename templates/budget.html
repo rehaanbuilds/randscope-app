@@ -8,6 +8,61 @@
     Budget
 {% endblock %}
 
-{% block main %}
+{% block header_actions %}
+    <button type="button" id="edit-budget">Edit Budget</button>
+{% endblock %}
 
+{% block main %}
+    <div class="budget-page">
+        <div class="budget-summary">
+            <div class="budget-stat-card">
+                <h3>MONTHLY BUDGET</h3>
+                <p>{{ (budget_limit_cents / 100) | zar }}</p>
+                <span>Your Spending limit</span>
+            </div>
+
+            <div class="budget-stat-card">
+                <h3>TOTAL SPENT</h3>
+                <p>{{ (total_spent_cents / 100) | zar }}</p>
+                <span>Expenses this month</span>
+            </div>
+
+            <div class="budget-stat-card">
+                <h3>REMAINING</h3>
+                <p>{{ (budget_remaining_cents / 100) | zar }}</p>
+                <span>Available to spend</span>
+            </div>
+        </div>
+
+        <div class="budget-progress-card">
+            <div class="budget-progress-header">
+                <h2 class="section-title">Monthly Spending</h2>
+                <span>{{ budget_percentage | round | int }}% used</span>
+            </div>
+
+            <div class="budget-progress-amount">
+                <h3>{{ (total_spent_cents / 100) | zar }}</h3>
+                <p>spent out of {{ (budget_limit_cents / 100) | zar }}</p>
+            </div>
+
+            <div class="budget-progress-track">
+                <div class="budget-progress-fill"></div>
+            </div>
+
+            <div class="budget-progress-labels">
+                <span>R0.00</span>
+                <span>{{ (budget_limit_cents / 100) | zar }}</span>
+            </div>
+
+            <div class="budget-remaining">
+                <div>
+                    <span>Available to spend</span>
+                    <h3>{{ (budget_remaining_cents / 100) | zar }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
 {% endblock %}

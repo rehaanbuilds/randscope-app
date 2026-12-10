@@ -189,4 +189,9 @@ def transactions():
 @app.route("/budget")
 @login_required
 def budget():
-    return render_template("budget.html")
+    budget_limit_cents = 500000
+    total_spent_cents = 46425
+    budget_remaining_cents = 37575
+    budget_percentage = 92.485
+    
+    return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage)

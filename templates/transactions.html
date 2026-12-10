@@ -31,9 +31,13 @@
                     <td>{{ row.description }}</td>
                     <td>{{ row.category }}</td>
                     <td>{{ row.type }}</td>
-                    <td>{{ row.amount | zar }}</td>
-                    <td><button>Edit</button></td>
-                    <td><button>Delete</button></td>
+                    <td>{{ (row.amount_cents / 100) | zar }}</td>
+                    <td class="action-cell">
+                        <div class="action-buttons">
+                            <button class="edit-button">Edit</button>
+                            <button class="delete-button">Delete</button>
+                        </div>
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>

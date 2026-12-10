@@ -353,7 +353,33 @@ table {
 table th,
 table td {
     padding: 0.75rem;
-    vertical-align: middle;
+    text-align: left;
+}
+
+.action-cell {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-buttons button{
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-blue);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.action-buttons .delete-button {
+    background-color: var(--gold);
 }
 
 /* Transaction Dialog */

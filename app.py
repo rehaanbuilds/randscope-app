@@ -1,5 +1,7 @@
 import os
 
+from decimal import Decimal, InvalidOperation
+from datetime import datetime
 from cs50 import SQL
 from flask import Flask, flash, redirect, render_template, request, session
 from flask_session import Session
@@ -112,11 +114,76 @@ def signup():
 def index():
     return render_template("index.html")
 
+INCOME_CATEGORIES = ["salary", "freelance", "business", "other"]
+
+EXPENSE_CATEGORIES = [
+    "groceries",
+    "transport",
+    "entertainment",
+    "utilities",
+    "shopping",
+    "healthcare",
+    "business",
+    "other"
+]
+
+MAX_AMOUNT_CENTS = 9_223_372_036_854_775_807
+
 
 @app.route("/transactions", methods=["GET", "POST"])
 @login_required
 def transactions():
-    return render_template("transactions.html")
+    if request.method == "POST":
+        description = request.form.get("description", "").strip()
+        transaction_type = request.form.get("type", "").strip()
+        amount = request.form.get("amount", "").strip()
+        category = request.form.get("category", "").strip()
+        date = request.form.get("date", "").strip()
+
+        if not description or not transaction_type or not amount or not category or not date:
+            return apology("Please ensure all fields are filled in", 400)
+
+        if transaction_type not in ["income", "expense"]:
+            return apology("Please select a valid transaction type", 400)
+
+        if transaction_type == "income" and category not in INCOME_CATEGORIES:
+            return apology("Please select a valid income category", 400)
+
+        if transaction_type == "expense" and category not in EXPENSE_CATEGORIES:
+            return apology("Please select a valid expense category", 400)
+
+        try:
+            amount_decimal = Decimal(amount)
+        except InvalidOperation:
+            return apology("Please enter a valid amount", 400)
+
+
+        if not amount_decimal.is_finite() or amount_decimal <= 0:
+            return apology("Please input a valid amount", 400)
+
+        if amount_decimal > Decimal(MAX_AMOUNT_CENTS) / 100:
+            return apology("Amount is too large", 400)
+
+        amount_cents = amount_decimal * 100
+
+        if amount_cents != amount_cents.to_integral_value():
+            return apology("Amount cannot have more than two decimal places", 400)
+        
+        amount_cents = int(amount_cents)
+
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+        except ValueError:
+            return apology("Please enter a valid date", 400)
+        
+        db.execute("INSERT INTO transactions (user_id, description, type, amount_cents, category, date) VALUES (?, ?, ?, ?, ?, ?)",
+                   session["user_id"], description, transaction_type, amount_cents, category, date)
+        
+        return redirect("/transactions")
+    else:
+        rows = db.execute("SELECT * FROM transactions WHERE user_id = ? ORDER BY date DESC, id DESC", session["user_id"])
+
+        return render_template("transactions.html", rows=rows)
 
 
 @app.route("/budget")

@@ -5,7 +5,8 @@ CREATE TABLE users (
     email TEXT NOT NULL UNIQUE COLLATE NOCASE,
     phone TEXT,
     password_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    budget_limit_cents INTEGER CHECK (budget_limit_cents IS NULL OR budget_limit_cents > 0)
 );
 
 CREATE TABLE transactions (

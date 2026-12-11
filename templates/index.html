@@ -24,31 +24,31 @@
 
             <div class="metric-card">
                 <h3>TOTAL INCOME</h3>
-                <p>{{ income }}</p>
+                <p class="income-metric">{{ (income / 100) | zar }}</p>
                 <p class="metric-description">This month</p>
             </div>
 
             <div class="metric-card">
                 <h3>TOTAL EXPENSES</h3>
-                <p>{{ expenses }}</p>
+                <p class="expense-metric">{{ (expenses / 100) | zar }}</p>
                 <p class="metric-description">This month</p>
             </div>
 
             <div class="metric-card">
                 <h3>REMAINING BALANCE</h3>
-                <p>{{ balance }}</p>
+                <p class="balance-metric">{{ (balance / 100) | zar }}</p>
                 <p class="metric-description">Income minus expenses</p>
             </div>
 
             <div class="metric-card">
                 <h3>MONTHLY BUDGET</h3>
-                <p>{{ budget_limit }}</p>
+                <p class="budget-metric">{{ (budget_limit / 100) | zar }}</p>
                 <p class="metric-description">Spending limit</p>
             </div>
 
             <div class="metric-card">
                 <h3>BUDGET REMAINING</h3>
-                <p>{{ budget_remaining }}</p>
+                <p class="budget-metric">{{ (budget_remaining / 100) | zar }}</p>
                 <p class="metric-description">This month</p>
             </div>
 
@@ -60,30 +60,21 @@
 
         <div class="transactions-content">
 
-            <div class="transaction-card">
-                <h3>{{ transaction }}</h3>
-                <p>{{ transaction_amount }}</p>
-            </div>
+            {% for row in recent_transactions %}
+                <div class="transaction-card">
+                    <div>
+                        <h3>{{ row.description }}</h3>
+                        <span>{{ row.date }} | {{ row.category | title }}</span>
+                    </div>
 
-            <div class="transaction-card">
-                <h3>{{ transaction }}</h3>
-                <p>{{ transaction_amount }}</p>
-            </div>
+                    <p class="{{ row.type }}">
+                        {{ (row.amount_cents / 100) | zar }}
+                    </p>
+                </div>
 
-            <div class="transaction-card">
-                <h3>{{ transaction }}</h3>
-                <p>{{ transaction_amount }}</p>
-            </div>
-
-            <div class="transaction-card">
-                <h3>{{ transaction }}</h3>
-                <p>{{ transaction_amount }}</p>
-            </div>
-
-            <div class="transaction-card">
-                <h3>{{ transaction }}</h3>
-                <p>{{ transaction_amount }}</p>
-            </div>
+            {% else %}
+                <p>No transactions yet. Add your first transaction to get started!</p>
+            {% endfor %}
 
         </div>
 

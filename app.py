@@ -112,7 +112,27 @@ def signup():
 @app.route("/")
 @login_required
 def index():
-    return render_template("index.html")
+    current_month = datetime.now().strftime("%Y-%m")
+
+    income = db.execute("SELECT COALESCE(SUM(amount_cents), 0) AS total FROM transactions WHERE type = 'income' AND user_id = ? AND strftime('%Y-%m', date) = ?", 
+                        session["user_id"], current_month)
+    
+    expenses = db.execute("SELECT COALESCE(SUM(amount_cents), 0) AS total FROM transactions WHERE type = 'expense' AND user_id = ? AND strftime('%Y-%m', date) = ?", 
+                          session["user_id"], current_month)
+
+    income_cents = income[0]["total"]
+    expenses_cents = expenses[0]["total"]
+
+    balance_cents = income_cents - expenses_cents
+
+    budget_limit_cents = 500000
+    budget_remaining_cents = budget_limit_cents - expenses_cents
+
+    recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC", 
+                                     session["user_id"])
+    
+    return render_template("index.html", income=income_cents, expenses=expenses_cents, balance=balance_cents, budget_limit=budget_limit_cents, 
+                           budget_remaining=budget_remaining_cents, recent_transactions = recent_transactions)
 
 INCOME_CATEGORIES = ["salary", "freelance", "business", "other"]
 

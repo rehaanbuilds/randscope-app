@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block header_actions %}
-    <button type="button" id="edit-budget">Edit Budget</button>
+    <button type="button" data-dialog-open="budget-dialog">Edit Budget</button>
 {% endblock %}
 
 {% block main %}
@@ -62,7 +62,20 @@
             </div>
         </div>
     </div>
-{% endblock %}
 
-{% block scripts %}
+    <dialog id="budget-dialog">
+        <h2>Edit Monthly Budget</h2>
+
+        <form action="{{ url_for('budget') }}" method="post">
+            <div class="budget-field">
+                <label for="budget">Monthly spending limit</label>
+                <input type="number" name="budget" id="budget" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" data-dialog-close>Cancel</button>
+                <button type="submit" id="submit-budget" class="submit-button">Save Budget</button>
+            </div>
+        </form>
+    </dialog>
 {% endblock %}

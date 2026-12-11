@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block header_actions %}
-    <button type="button" id="add-transaction">+ Add Transaction</button>
+    <button type="button" data-dialog-open="transaction-dialog">+ Add Transaction</button>
 {% endblock %}
 
 {% block main %}
@@ -96,14 +96,9 @@
             </div>
 
             <div class="dialog-actions">
-                <button type="button" id="close-dialog">Cancel</button>
-                <button type="submit" id="submit-button">Add Transaction</button>
+                <button type="button" data-dialog-close>Cancel</button>
+                <button type="submit" id="submit-transaction" class="submit-button">Add Transaction</button>
             </div>
-            
         </form>
     </dialog>
-{% endblock %}
-
-{% block scripts %}
-    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 {% endblock %}

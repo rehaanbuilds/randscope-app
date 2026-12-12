@@ -17,7 +17,11 @@
         <div class="budget-summary">
             <div class="budget-stat-card">
                 <h3>MONTHLY BUDGET</h3>
-                <p>{{ (budget_limit_cents / 100) | zar }}</p>
+                {% if budget_limit_cents is not none %}
+                    <p>{{ (budget_limit_cents / 100) | zar }}</p>
+                {% else %}
+                    <p>Not set</p>
+                {% endif %}
                 <span>Your Spending limit</span>
             </div>
 
@@ -29,37 +33,48 @@
 
             <div class="budget-stat-card">
                 <h3>REMAINING</h3>
-                <p>{{ (budget_remaining_cents / 100) | zar }}</p>
+                {% if budget_remaining_cents is not none %}
+                    <p>{{ (budget_remaining_cents / 100) | zar }}</p>
+                {% else %}
+                    <p>N/A</p>
+                {% endif %}
                 <span>Available to spend</span>
             </div>
         </div>
 
         <div class="budget-progress-card">
-            <div class="budget-progress-header">
-                <h2 class="section-title">Monthly Spending</h2>
-                <span>{{ budget_percentage | round | int }}% used</span>
-            </div>
 
-            <div class="budget-progress-amount">
-                <h3>{{ (total_spent_cents / 100) | zar }}</h3>
-                <p>spent out of {{ (budget_limit_cents / 100) | zar }}</p>
-            </div>
-
-            <div class="budget-progress-track">
-                <div class="budget-progress-fill"></div>
-            </div>
-
-            <div class="budget-progress-labels">
-                <span>R0.00</span>
-                <span>{{ (budget_limit_cents / 100) | zar }}</span>
-            </div>
-
-            <div class="budget-remaining">
-                <div>
-                    <span>Available to spend</span>
-                    <h3>{{ (budget_remaining_cents / 100) | zar }}</h3>
+            {% if budget_limit_cents is not none %}
+                <div class="budget-progress-header">
+                    <h2 class="section-title">Monthly Spending</h2>
+                    <span>{{ budget_percentage | round | int }}% used</span>
                 </div>
-            </div>
+
+                <div class="budget-progress-amount">
+                    <h3>{{ (total_spent_cents / 100) | zar }}</h3>
+                    <p>spent out of {{ (budget_limit_cents / 100) | zar }}</p>
+                </div>
+
+                <div class="budget-progress-track">
+                    <div class="budget-progress-fill" style="width: {{ [budget_percentage, 100] | min }}%;"></div>
+                </div>
+
+                <div class="budget-progress-labels">
+                    <span>R0.00</span>
+                    <span>{{ (budget_limit_cents / 100) | zar }}</span>
+                </div>
+
+                <div class="budget-remaining">
+                    <div>
+                        <span>Available to spend</span>
+                        <h3>{{ (budget_remaining_cents / 100) | zar }}</h3>
+                    </div>
+                </div>
+            {% else %}
+                <h2 class="section-title">No Budget Set</h2>
+                <p>Set a monthly spending limit to start tracking your expenses.</p>
+            {% endif %}
+
         </div>
     </div>
 
@@ -69,7 +84,11 @@
         <form action="{{ url_for('budget') }}" method="post">
             <div class="budget-field">
                 <label for="budget">Monthly spending limit</label>
-                <input type="number" name="budget" id="budget" min="0.01" step="0.01" required>
+                <input type="number" name="budget" id="budget" min="0.01" step="0.01"
+                {% if budget_limit_cents is not none %}
+                    value="{{ '%.2f' | format(budget_limit_cents / 100) }}"
+                {% endif %}
+                required>
             </div>
 
             <div class="dialog-actions">

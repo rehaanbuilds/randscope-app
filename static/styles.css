@@ -259,7 +259,8 @@ img {
     gap: 25px;
 }
 
-.app-page .welcome-actions button {
+.app-page .welcome-actions a {
+    text-decoration: none;
     background-color: var(--primary-blue);
     color: white;
     font-size: 16px;
@@ -451,13 +452,13 @@ table td {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-#transaction-dialog,
+#transaction-dialog h2,
 #budget-dialog h2 {
     color: var(--primary-blue);
     margin-bottom: 25px;
 }
 
-#transaction-dialog,
+#transaction-dialog form,
 #budget-dialog form {
     display: flex;
     flex-direction: column;
@@ -471,13 +472,13 @@ table td {
     gap: 8px;
 }
 
-.transaction-field,
+.transaction-field label,
 .budget-field label {
     color: var(--charcoal);
     font-weight: 600;
 }
 
-.transaction-field, .budget-field input,
+.transaction-field input, .budget-field input,
 .transaction-field select {
     width: 100%;
     height: 44px;
@@ -489,7 +490,7 @@ table td {
     background-color: white;
 }
 
-.transaction-field, .budget-field input:focus,
+.transaction-field input:focus, .budget-field input:focus,
 .transaction-field select:focus {
     outline: none;
     border: 2px solid gold;
@@ -509,29 +510,30 @@ table td {
     font-weight: 600;
 }
 
-.submit-button {
+.dialog-actions button[type="submit"] {
     background-color: var(--primary-blue);
     color: white;
 }
 
-#close-dialog {
+.dialog-actions button[data-dialog-close] {
     background-color: #E9EEF4;
     color: var(--charcoal);
 }
 
-.submit-button:hover {
+.dialog-actions button[type="submit"]:hover {
     background-color: var(--charcoal);
 }
 
-.submit-button:active {
+.dialog-actions button[type="submit"]:active {
     background-color: var(--gold);
 }
 
-#close-dialog:hover {
+.dialog-actions button[data-dialog-close]:hover {
     background-color: #D5DDE7;
 }
 
-#transaction-dialog::backdrop {
+#transaction-dialog::backdrop,
+#budget-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.3);
 }
 

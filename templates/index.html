@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block header_actions %}
-    <button>+ Add Transaction</button>
+    <a href="{{ url_for('transactions') }}">+ Add Transaction</a>
 {% endblock %}
 
 {% block main_content_class %}
@@ -42,13 +42,21 @@
 
             <div class="metric-card">
                 <h3>MONTHLY BUDGET</h3>
-                <p class="budget-metric">{{ (budget_limit / 100) | zar }}</p>
+                {% if budget_limit_cents is not none %}
+                    <p class="budget-metric">{{ (budget_limit_cents / 100) | zar }}</p>
+                {% else %}
+                    <p>No budget set</p>
+                {% endif %}
                 <p class="metric-description">Spending limit</p>
             </div>
 
             <div class="metric-card">
                 <h3>BUDGET REMAINING</h3>
-                <p class="budget-metric">{{ (budget_remaining / 100) | zar }}</p>
+                {% if budget_remaining is not none %}
+                    <p class="budget-metric">{{ (budget_remaining / 100) | zar }}</p>
+                {% else %}
+                    <p>No budget set</p>
+                {% endif %}
                 <p class="metric-description">This month</p>
             </div>
 

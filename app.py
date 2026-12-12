@@ -125,14 +125,18 @@ def index():
 
     balance_cents = income_cents - expenses_cents
 
-    budget_limit_cents = 500000
-    budget_remaining_cents = budget_limit_cents - expenses_cents
+    budget_limit_cents = db.execute("SELECT budget_limit_cents FROM users WHERE id = ?", session["user_id"])[0]["budget_limit_cents"]
+
+    if budget_limit_cents is None:
+        budget_remaining_cents = None
+    else:
+        budget_remaining_cents = budget_limit_cents - expenses_cents
 
     recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC", 
                                      session["user_id"])
     
-    return render_template("index.html", income=income_cents, expenses=expenses_cents, balance=balance_cents, budget_limit=budget_limit_cents, 
-                           budget_remaining=budget_remaining_cents, recent_transactions = recent_transactions)
+    return render_template("index.html", income_cents=income_cents, expenses_cents=expenses_cents, balance_cents=balance_cents, budget_limit_cents=budget_limit_cents, 
+                           budget_remaining_cents=budget_remaining_cents, recent_transactions = recent_transactions)
 
 INCOME_CATEGORIES = ["salary", "freelance", "business", "other"]
 
@@ -206,12 +210,48 @@ def transactions():
         return render_template("transactions.html", rows=rows)
 
 
-@app.route("/budget")
+@app.route("/budget", methods=["GET", "POST"])
 @login_required
 def budget():
-    budget_limit_cents = 500000
-    total_spent_cents = 46425
-    budget_remaining_cents = 37575
-    budget_percentage = 92.485
-    
-    return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage)
+    if request.method == "POST":
+        budget = request.form.get("budget", "").strip()
+
+        if not budget:
+            return apology("Please enter a budget amount", 400)
+
+        try:
+            budget_decimal = Decimal(budget)
+        except InvalidOperation:
+            return apology("Please enter a valid budget", 400)
+
+        if not budget_decimal.is_finite() or budget_decimal <= 0:
+            return apology("Please enter a valid budget", 400)
+
+        if budget_decimal > Decimal(MAX_AMOUNT_CENTS) / 100:
+            return apology("Budget is too large", 400)
+        
+        budget_cents = budget_decimal * 100
+        
+        if budget_cents != budget_cents.to_integral_value():
+            return apology("Budget cannot have more than two decimal places", 400)
+        
+        budget_cents = int(budget_cents)
+
+        db.execute("UPDATE users SET budget_limit_cents = ? WHERE id = ?", budget_cents, session["user_id"])
+
+        return redirect("/budget")
+    else:
+        current_month = datetime.now().strftime("%Y-%m")
+        
+        budget_limit_cents = db.execute("SELECT budget_limit_cents FROM users WHERE id = ?", session["user_id"])[0]["budget_limit_cents"]
+        total_spent_cents = db.execute("SELECT COALESCE(SUM(amount_cents), 0) AS total FROM transactions WHERE type = 'expense' AND user_id = ? AND strftime('%Y-%m', date) = ?", 
+                                  session["user_id"], current_month)[0]["total"]
+        
+        if budget_limit_cents is None:
+            budget_remaining_cents = None
+            budget_percentage = None
+        else:
+            budget_remaining_cents = budget_limit_cents - total_spent_cents
+            budget_percentage = (total_spent_cents / budget_limit_cents) * 100
+        
+        return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage)

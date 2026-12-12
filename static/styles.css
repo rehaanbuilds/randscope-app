@@ -259,7 +259,8 @@ img {
     gap: 25px;
 }
 
-.app-page .welcome-actions a {
+.app-page .welcome-actions a,
+.app-page .welcome-actions button {
     text-decoration: none;
     background-color: var(--primary-blue);
     color: white;

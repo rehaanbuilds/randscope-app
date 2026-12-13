@@ -52,10 +52,14 @@
             </div>
 
             <div class="metric-card">
-                <h3>BUDGET REMAINING</h3>
+                {% if budget_remaining_cents < 0 %}
+                    <h3>OVER BUDGET BY</h3>
+                {% else %}
+                    <h3>BUDGET REMAINING</h3>
+                {% endif %}
 
                 {% if budget_remaining_cents is not none %}
-                    <p class="budget-metric">{{ (budget_remaining_cents / 100) | zar }}</p>
+                    <p class="budget-metric">{{ ((budget_remaining_cents | abs) / 100) | zar }}</p>
                     <p class="metric-description">This month</p>
                     
                     <div class="budget-progress-bar">

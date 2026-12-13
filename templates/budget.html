@@ -47,7 +47,7 @@
             {% if budget_limit_cents is not none %}
                 <div class="budget-progress-header">
                     <h2 class="section-title">Monthly Spending</h2>
-                    <span>{{ budget_percentage | round | int }}% used</span>
+                    <span>{{ budget_percentage | round(1) }}% used</span>
                 </div>
 
                 <div class="budget-progress-amount">
@@ -55,8 +55,8 @@
                     <p>spent out of {{ (budget_limit_cents / 100) | zar }}</p>
                 </div>
 
-                <div class="budget-progress-track">
-                    <div class="budget-progress-fill" style="width: {{ [budget_percentage, 100] | min }}%;"></div>
+                <div class="budget-progress-bar">
+                    <div class="budget-progress-fill {{ budget_status }}" style="width: {{ budget_progress_width }}%;"></div>
                 </div>
 
                 <div class="budget-progress-labels">

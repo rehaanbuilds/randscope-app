@@ -132,11 +132,27 @@ def index():
     else:
         budget_remaining_cents = budget_limit_cents - expenses_cents
 
+    if budget_limit_cents is not None:
+        budget_percentage = (expenses_cents / budget_limit_cents) * 100
+        budget_progress_width = min(budget_percentage, 100)
+
+        if budget_percentage >= 90:
+            budget_status = "danger"
+        elif budget_percentage >= 70:
+            budget_status = "warning"
+        else:
+            budget_status = "safe"
+    else:
+        budget_percentage = None
+        budget_progress_width = 0
+        budget_status = "safe"
+    
     recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC", 
                                      session["user_id"])
     
     return render_template("index.html", income_cents=income_cents, expenses_cents=expenses_cents, balance_cents=balance_cents, budget_limit_cents=budget_limit_cents, 
-                           budget_remaining_cents=budget_remaining_cents, recent_transactions = recent_transactions)
+                           budget_remaining_cents=budget_remaining_cents, recent_transactions = recent_transactions, budget_percentage=budget_percentage,
+                           budget_progress_width = budget_progress_width, budget_status=budget_status)
 
 INCOME_CATEGORIES = ["salary", "freelance", "business", "other"]
 
@@ -245,13 +261,24 @@ def budget():
         
         budget_limit_cents = db.execute("SELECT budget_limit_cents FROM users WHERE id = ?", session["user_id"])[0]["budget_limit_cents"]
         total_spent_cents = db.execute("SELECT COALESCE(SUM(amount_cents), 0) AS total FROM transactions WHERE type = 'expense' AND user_id = ? AND strftime('%Y-%m', date) = ?", 
-                                  session["user_id"], current_month)[0]["total"]
-        
+                                  session["user_id"], current_month)[0]["total"]            
+
         if budget_limit_cents is None:
             budget_remaining_cents = None
             budget_percentage = None
+            budget_progress_width = 0
+            budget_status = "safe"
         else:
             budget_remaining_cents = budget_limit_cents - total_spent_cents
             budget_percentage = (total_spent_cents / budget_limit_cents) * 100
+            budget_progress_width = min(budget_percentage, 100)
+
+            if budget_percentage >= 90:
+                budget_status = "danger"
+            elif budget_percentage >= 70:
+                budget_status = "warning"
+            else:
+                budget_status = "safe"
         
-        return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage)
+        return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage,
+                               budget_progress_width=budget_progress_width, budget_status=budget_status)

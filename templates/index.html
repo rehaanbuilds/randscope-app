@@ -42,6 +42,7 @@
 
             <div class="metric-card">
                 <h3>MONTHLY BUDGET</h3>
+
                 {% if budget_limit_cents is not none %}
                     <p class="budget-metric">{{ (budget_limit_cents / 100) | zar }}</p>
                 {% else %}
@@ -52,12 +53,22 @@
 
             <div class="metric-card">
                 <h3>BUDGET REMAINING</h3>
+
                 {% if budget_remaining_cents is not none %}
                     <p class="budget-metric">{{ (budget_remaining_cents / 100) | zar }}</p>
+                    <p class="metric-description">This month</p>
+                    
+                    <div class="budget-progress-bar">
+                        <div class="budget-progress-fill {{ budget_status }}"
+                            style="width: {{ budget_progress_width }}%;">
+                        </div>
+                    </div>
+
+                    <p class="budget-progress-label">{{ budget_percentage | round(1) }}% used</p>
                 {% else %}
                     <p>No budget set</p>
+                    <p class="metric-description">Set a budget to track your spending.</p>
                 {% endif %}
-                <p class="metric-description">This month</p>
             </div>
 
         </div>

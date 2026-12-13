@@ -34,11 +34,20 @@
             <div class="budget-stat-card">
                 <h3>REMAINING</h3>
                 {% if budget_remaining_cents is not none %}
-                    <p>{{ (budget_remaining_cents / 100) | zar }}</p>
+                    <p>{{ ((budget_remaining_cents | abs) / 100) | zar }}</p>
                 {% else %}
                     <p>N/A</p>
                 {% endif %}
-                <span>Available to spend</span>
+
+                <span>
+                    {% if budget_remaining_cents is none %}
+                        No budget set
+                    {% elif budget_remaining_cents < 0 %}
+                        Over budget by
+                    {% else %}
+                        Available to spend
+                    {% endif %}
+                </span>
             </div>
         </div>
 
@@ -66,8 +75,15 @@
 
                 <div class="budget-remaining">
                     <div>
-                        <span>Available to spend</span>
-                        <h3>{{ (budget_remaining_cents / 100) | zar }}</h3>
+                        <span>
+                            {% if budget_remaining_cents < 0 %}
+                                Over budget by
+                            {% else %}
+                                Available to spend
+                            {% endif %}
+                        </span>
+
+                        <h3>{{ ((budget_remaining_cents | abs) / 100) | zar }}</h3>
                     </div>
                 </div>
             {% else %}

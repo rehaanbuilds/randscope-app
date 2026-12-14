@@ -766,7 +766,7 @@ table td {
 .settings-field label {
     color: var(--charcoal);
     font-size: 15px;
-    font-weight: 600px;
+    font-weight: 600;
 }
 
 .settings-field input {
@@ -813,4 +813,16 @@ table td {
     background-color: var(--background);
     color: var(--charcoal);
     font-size: 15px;
+}
+
+#panel-account-information .settings-field {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+#panel-account-information .settings-field p {
+    height: 46px;
+    display: flex;
+    align-items: center;
 }

@@ -20,3 +20,33 @@ closeButtons.forEach(button => {
         dialog.close();
     });
 });
+
+// Settings navigation
+const settingsTabs = document.querySelectorAll("[data-settings-tab]");
+
+if (settingsTabs.length > 0) {
+    function activateSettingsTab(selectedTab) {
+        settingsTabs.forEach(tab => {
+            const isSelected = tab === selectedTab;
+            const panelId = `panel-${tab.dataset.settingsTab}`;
+            const panel = document.getElementById(panelId);
+
+            tab.classList.toggle("active", isSelected);
+            tab.setAttribute("aria-selected", isSelected);
+            tab.tabIndex = isSelected ? 0 : -1;
+
+            panel.hidden = !isSelected;
+        });
+    }
+
+    settingsTabs.forEach(tab => {
+        // Switch when clicked
+        tab.addEventListener("click", () => {
+            activateSettingsTab(tab);
+        });
+    });
+
+    // Set initially active tab
+    const activeTab = document.querySelector(".settings-nav-button.active");
+    activateSettingsTab(activeTab || settingsTabs[0]);
+}

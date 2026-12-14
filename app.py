@@ -282,3 +282,9 @@ def budget():
         
         return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage,
                                budget_progress_width=budget_progress_width, budget_status=budget_status)
+
+
+@app.route("/settings", methods=["GET", "POST"])
+@login_required
+def settings():
+    return render_template("settings.html")

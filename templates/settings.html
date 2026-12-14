@@ -56,22 +56,22 @@
 
                     <div class="settings-field">
                         <label for="first-name">First Name</label>
-                        <input type="text" name="first-name" id="first-name" value="{{ user.first_name }}" required>
+                        <input type="text" name="first-name" id="first-name" value="" required>
                     </div>
 
                     <div class="settings-field">
                         <label for="last-name">Last Name</label>
-                        <input type="text" name="last-name" id="last-name" value="{{ user.last_name }}" required>
+                        <input type="text" name="last-name" id="last-name" value="" required>
                     </div>
 
                     <div class="settings-field">
                         <label for="email">Email Address</label>
-                        <input type="email" name="email" id="email" value="{{ user.email }}" required>
+                        <input type="email" name="email" id="email" value="" required>
                     </div>
 
                     <div class="settings-field">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" name="phone" id="phone" value="{{ user.phone or '' }}">
+                        <input type="tel" name="phone" id="phone" value="">
                     </div>
 
                     <button type="submit" class="settings-save-button">Save Changes</button>
@@ -118,12 +118,12 @@
 
                 <div class="settings-field">
                     <label>Email Address</label>
-                    <p>{{ user.email }}</p>
+                    <p></p>
                 </div>
 
                 <div class="settings-field">
                     <label>Account Created</label>
-                    <p>{{ user.created_at }}</p>
+                    <p></p>
                 </div>
             </section>
         </div>

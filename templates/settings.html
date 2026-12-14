@@ -1,11 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Randscope | Account</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "layout.html" %}
+
+{% block title %}
+    Settings
+{% endblock %}
+
+{% block page_heading %}
+    Settings
+{% endblock %}
+
+{% block main_content_class %}
+    settings-layout
+{% endblock %}
+
+{% block main %}
+    <div class="settings-page">
+        <div class="settings-sidebar">
+            <h2>Settings</h2>
+            <p>Manage your account</p>
+
+            <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+                <button type="button" class="settings-nav-button active"
+                role="tab" id="tab-personal-details"
+                aria-selected="true" aria-controls="panel-personal-details"
+                data-settings-tab="personal-details">
+                    Personal Details
+                </button>
+
+                <button type="button" class="settings-nav-button"
+                role="tab" id="tab-security"
+                aria-selected="false" aria-controls="panel-security"
+                data-settings-tab="security" tabindex="-1">
+                    Security
+                </button>
+
+                <button type="button" class="settings-nav-button"
+                role="tab" id="tab-account-information"
+                aria-selected="false" aria-controls="panel-account-information"
+                data-settings-tab="account-information" tabindex="-1">
+                    Account Information
+                </button>
+            </nav>
+        </div>
+
+        <div class="settings-content">
+            <!-- Profile -->
+            <section class="settings-panel" id="panel-personal-details"
+            role="tabpanel" aria-labelledby="tab-personal-details">
+                <div class="settings-panel-header">
+                    <h2>Personal Details</h2>
+                    <p>Manage your personal information.</p>
+                </div>
+
+                <form action="" method="post">
+                    <input type="hidden" name="form_type" value="profile">
+
+                    <div class="settings-field">
+                        <label for="first-name">First Name</label>
+                        <input type="text" name="first-name" id="first-name" value="{{ user.first_name }}" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" name="last-name" id="last-name" value="{{ user.last_name }}" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" name="email" id="email" value="{{ user.email }}" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" name="phone" id="phone" value="{{ user.phone or '' }}">
+                    </div>
+
+                    <button type="submit" class="settings-save-button">Save Changes</button>
+                </form>
+            </section>
+
+            <!-- Security -->
+            <section class="settings-panel" id="panel-security"
+            role="tabpanel" aria-labelledby="tab-security" hidden>
+                <div class="settings-panel-header">
+                    <h2>Security</h2>
+                    <p>Update your password to keep your account secure.</p>
+                </div>
+
+                <form action="" method="post">
+                    <input type="hidden" name="form_type" value="password">
+
+                    <div class="settings-field">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" name="current-password" id="current-password" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="new-password">New Password</label>
+                        <input type="password" name="new-password" id="new-password" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" name="confirm-password" id="confirm-password" required>
+                    </div>
+
+                    <button type="submit" class="settings-save-button">Change Password</button>
+                </form>
+            </section>
+
+            <!-- Account information -->
+            <section class="settings-panel" id="panel-account-information"
+            role="tabpanel" aria-labelledby="tab-account-information" hidden>
+                <div class="settings-panel-header">
+                    <h2>Account Information</h2>
+                    <p>View information about your Randscope account.</p>
+                </div>
+
+                <div class="settings-field">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div class="settings-field">
+                    <label>Account Created</label>
+                    <p>{{ user.created_at }}</p>
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}

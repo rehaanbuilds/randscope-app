@@ -76,14 +76,14 @@ def login():
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
-        firstname = request.form.get("firstname", "").strip()
-        lastname = request.form.get("lastname", "").strip()
+        first_name = request.form.get("firstname", "").strip()
+        last_name = request.form.get("lastname", "").strip()
         email = request.form.get("email", "").strip()
         phone = request.form.get("phone", "").strip()
         password = request.form.get("password", "")
         confirmation = request.form.get("confirmation", "")
 
-        if not firstname or not lastname or not email or not password or not confirmation:
+        if not first_name or not last_name or not email or not password or not confirmation:
             return apology("Please ensure all required fields are filled in", 400)
 
         email = check_email(email)
@@ -99,7 +99,7 @@ def signup():
 
         try:
             user_id = db.execute("INSERT INTO users (first_name, last_name, email, phone, password_hash) VALUES (?, ?, ?, ?, ?)",
-                             firstname, lastname, email, phone, generate_password_hash(password))
+                             first_name, last_name, email, phone, generate_password_hash(password))
         except ValueError:
             return apology("User already exists", 400)
 
@@ -150,9 +150,9 @@ def index():
     recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC", 
                                      session["user_id"])
     
-    return render_template("index.html", income_cents=income_cents, expenses_cents=expenses_cents, balance_cents=balance_cents, budget_limit_cents=budget_limit_cents, 
-                           budget_remaining_cents=budget_remaining_cents, recent_transactions = recent_transactions, budget_percentage=budget_percentage,
-                           budget_progress_width = budget_progress_width, budget_status=budget_status)
+    return render_template("index.html", income_cents=income_cents, expenses_cents=expenses_cents, balance_cents=balance_cents, 
+                           budget_limit_cents=budget_limit_cents, budget_remaining_cents=budget_remaining_cents, recent_transactions = recent_transactions, 
+                           budget_percentage=budget_percentage, budget_progress_width = budget_progress_width, budget_status=budget_status)
 
 INCOME_CATEGORIES = ["salary", "freelance", "business", "other"]
 
@@ -280,11 +280,65 @@ def budget():
             else:
                 budget_status = "safe"
         
-        return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage,
+        return render_template("budget.html", budget_limit_cents=budget_limit_cents, total_spent_cents=total_spent_cents, 
+                               budget_remaining_cents=budget_remaining_cents, budget_percentage=budget_percentage,
                                budget_progress_width=budget_progress_width, budget_status=budget_status)
 
 
 @app.route("/settings", methods=["GET", "POST"])
 @login_required
 def settings():
-    return render_template("settings.html")
+    if request.method == "POST":
+        form_type = request.form.get("form_type")
+
+        if form_type == "profile":
+        # Personal Details
+            first_name = request.form.get("first-name", "").strip()
+            last_name = request.form.get("last-name", "").strip()
+            email = request.form.get("email", "").strip()
+            phone = request.form.get("phone", "").strip()
+
+            if not first_name or not last_name or not email:
+                return apology("Please ensure all required fields are filled in", 400)
+
+            email = check_email(email)
+
+            if not email:
+                return apology("Please enter a valid email address", 400)
+
+            existing_email = db.execute("SELECT id FROM users WHERE email = ? AND id != ?", email, session["user_id"])
+
+            if existing_email:
+                return apology("Email address is already in use", 400)
+
+            if phone and not check_phone(phone):
+                return apology("Please enter a valid phone number", 400)
+
+            db.execute("UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ? WHERE id = ?", 
+                       first_name, last_name, email, phone, session["user_id"])
+        elif form_type == "password":
+            # Security
+            current_password = request.form.get("current-password", "")
+            new_password = request.form.get("new-password", "")
+            new_confirmation = request.form.get("confirm-password", "")
+
+            if not current_password or not new_password or not new_confirmation:
+                return apology("Please ensure all fields are filled in", 400)
+
+            password = db.execute("SELECT password_hash FROM users WHERE id = ?", session["user_id"])[0]["password_hash"]
+
+            if not check_password_hash(password, current_password):
+                return apology("Current password is incorrect", 400)
+
+            if new_password != new_confirmation:
+                return apology("Passwords do not match", 400)
+
+            db.execute("UPDATE users SET password_hash = ? WHERE id = ?", generate_password_hash(new_password), session["user_id"])
+        else:
+            return apology("Invalid settings request", 400)
+
+        return redirect("/settings")
+    else:
+        user = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])[0]
+        
+        return render_template("settings.html", user=user)

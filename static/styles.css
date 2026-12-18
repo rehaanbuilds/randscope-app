@@ -31,18 +31,6 @@ img {
     object-fit: cover;
 }
 
-/* Apology page */
-
-.apology-page {
-    height: 100vh;
-    margin: 0;
-    padding: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--background);
-}
-
 /* Shared styles between Sign-Up and Login forms */
 
 .auth-page .container {
@@ -851,6 +839,30 @@ table td {
     line-height: 1.5;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     animation: flash-appear 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.flash-close {
+    background-color: transparent;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    line-height: 1;
+    opacity: 0.65;
+    padding: 0 2px;
+}
+
+.flash-close:hover {
+    opacity: 1;
+}
+
+.flash-message.is-hiding {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .flash-message.success {

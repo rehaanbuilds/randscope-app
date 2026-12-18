@@ -50,3 +50,31 @@ if (settingsTabs.length > 0) {
     const activeTab = document.querySelector(".settings-nav-button.active");
     activateSettingsTab(activeTab || settingsTabs[0]);
 }
+
+// Flash messages
+const flashMessages = document.querySelectorAll(".flash-message");
+
+flashMessages.forEach(message => {
+    const closeButton = message.querySelector(".flash-close");
+
+    function dismissMessage() {
+        if (message.classList.contains("is-hiding")) {
+            return;
+        }
+        
+        message.classList.add("is-hiding");
+
+        setTimeout(() => {
+            message.remove();
+        }, 250);
+    }
+
+    // Auto dismiss after 5 secs
+    const timer = setTimeout(dismissMessage, 5000);
+
+    // Manually dismiss via X
+    closeButton.addEventListener("click", () => {
+        clearTimeout(timer);
+        dismissMessage();
+    });
+});

@@ -1,5 +1,3 @@
-import os
-
 from decimal import Decimal, InvalidOperation
 from datetime import datetime
 from cs50 import SQL
@@ -7,7 +5,7 @@ from flask import Flask, flash, redirect, render_template, request, session
 from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from helpers import apology, login_required, check_email, check_phone, zar
+from helpers import login_required, check_email, check_phone, zar
 
 # Configure application
 app = Flask(__name__)
@@ -35,27 +33,28 @@ def after_request(response):
 def logout():
     session.clear()
 
+    flash("You have been logged out successfully.", "success")
     return redirect("/login")
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    # Forget any user id
-    session.clear()
-
     if request.method == "POST":
         email = request.form.get("email", "").strip()
         password = request.form.get("password", "")
 
         if not email:
-            return apology("Please enter an email address", 403)
+            flash("Please enter an email address.", "error")
+            return redirect("/login")
         elif not password:
-            return apology("Please enter a password", 403)
+            flash("Please enter a password.", "error")
+            return redirect("/login")
 
         email = check_email(email)
 
         if not email:
-            return apology("Please enter a valid email address", 400)
+            flash("Please enter a valid email address", "error")
+            return redirect("/login")
 
         rows = db.execute(
             "SELECT id, password_hash FROM users WHERE email = ?", email
@@ -64,10 +63,14 @@ def login():
         if len(rows) != 1 or not check_password_hash(
             rows[0]["password_hash"], password
         ):
-            return apology("Invalid email address and/or password", 403)
+            flash("Invalid email address and/or password.", "error")
+            return redirect("/login")
 
+
+        session.clear()
         session["user_id"] = rows[0]["id"]
 
+        flash("Welcome back!", "success")
         return redirect("/")
     else:
         return render_template("login.html")
@@ -84,26 +87,33 @@ def signup():
         confirmation = request.form.get("confirmation", "")
 
         if not first_name or not last_name or not email or not password or not confirmation:
-            return apology("Please ensure all required fields are filled in", 400)
+            flash("Please ensure all required fields are filled in.", "error")
+            return redirect("/signup")
 
         email = check_email(email)
 
         if not email:
-            return apology("Please enter a valid email address", 400)
+            flash("Please enter a valid email address.", "error")
+            return redirect("/signup")
 
         if phone and not check_phone(phone):
-            return apology("Please enter a valid phone number", 400)
+            flash("Please enter a valid phone number.", "error")
+            return redirect("/signup")
 
         if password != confirmation:
-            return apology("Password do not match", 400)
+            flash("Passwords do not match.", "error")
+            return redirect("/signup")
 
         try:
             user_id = db.execute("INSERT INTO users (first_name, last_name, email, phone, password_hash) VALUES (?, ?, ?, ?, ?)",
                              first_name, last_name, email, phone, generate_password_hash(password))
         except ValueError:
-            return apology("User already exists", 400)
+            flash("An account with this email address already exists.", "error")
+            return redirect("/signup")
 
         session["user_id"] = user_id
+
+        flash("Your account has been created successfully!", "success")
         return redirect("/")
     else:
         return render_template("signup.html")
@@ -181,44 +191,54 @@ def transactions():
         date = request.form.get("date", "").strip()
 
         if not description or not transaction_type or not amount or not category or not date:
-            return apology("Please ensure all fields are filled in", 400)
+            flash("Please ensure all fields are filled in.", "error")
+            return redirect("/transactions")
 
         if transaction_type not in ["income", "expense"]:
-            return apology("Please select a valid transaction type", 400)
+            flash("Please select a valid transaction type.", "error")
+            return redirect("/transactions")
 
         if transaction_type == "income" and category not in INCOME_CATEGORIES:
-            return apology("Please select a valid income category", 400)
+            flash("Please select a valid income category.", "error")
+            return redirect("/transactions")
 
         if transaction_type == "expense" and category not in EXPENSE_CATEGORIES:
-            return apology("Please select a valid expense category", 400)
+            flash("Please select a valid expense category.", "error")
+            return redirect("/transactions")
 
         try:
             amount_decimal = Decimal(amount)
         except InvalidOperation:
-            return apology("Please enter a valid amount", 400)
+            flash("Please enter a valid amount.", "error")
+            return redirect("/transactions")
 
 
         if not amount_decimal.is_finite() or amount_decimal <= 0:
-            return apology("Please input a valid amount", 400)
+            flash("Please enter a valid amount.", "error")
+            return redirect("/transactions")
 
         if amount_decimal > Decimal(MAX_AMOUNT_CENTS) / 100:
-            return apology("Amount is too large", 400)
+            flash("Amount is too large.", "error")
+            return redirect("/transactions")
 
         amount_cents = amount_decimal * 100
 
         if amount_cents != amount_cents.to_integral_value():
-            return apology("Amount cannot have more than two decimal places", 400)
+            flash("Amount cannot have more than two decimal places.", "error")
+            return redirect("/transactions")
         
         amount_cents = int(amount_cents)
 
         try:
             datetime.strptime(date, "%Y-%m-%d")
         except ValueError:
-            return apology("Please enter a valid date", 400)
+            flash("Please enter a valid date.", "error")
+            return redirect("/transactions")
         
         db.execute("INSERT INTO transactions (user_id, description, type, amount_cents, category, date) VALUES (?, ?, ?, ?, ?, ?)",
                    session["user_id"], description, transaction_type, amount_cents, category, date)
-        
+
+        flash("Transaction added successfully.", "success")
         return redirect("/transactions")
     else:
         rows = db.execute("SELECT * FROM transactions WHERE user_id = ? ORDER BY date DESC, id DESC", session["user_id"])
@@ -233,28 +253,34 @@ def budget():
         budget = request.form.get("budget", "").strip()
 
         if not budget:
-            return apology("Please enter a budget amount", 400)
+            flash("Please enter a budget amount.", "error")
+            return redirect("/budget")
 
         try:
             budget_decimal = Decimal(budget)
         except InvalidOperation:
-            return apology("Please enter a valid budget", 400)
+            flash("Please enter a valid budget.", "error")
+            return redirect("/budget")
 
         if not budget_decimal.is_finite() or budget_decimal <= 0:
-            return apology("Please enter a valid budget", 400)
+            flash("Please enter a valid budget.", "error")
+            return redirect("/budget")
 
         if budget_decimal > Decimal(MAX_AMOUNT_CENTS) / 100:
-            return apology("Budget is too large", 400)
+            flash("Budget is too large.", "error")
+            return redirect("/budget")
         
         budget_cents = budget_decimal * 100
         
         if budget_cents != budget_cents.to_integral_value():
-            return apology("Budget cannot have more than two decimal places", 400)
+            flash("Budget cannot have more than two decimal places", "error")
+            return redirect("/budget")
         
         budget_cents = int(budget_cents)
 
         db.execute("UPDATE users SET budget_limit_cents = ? WHERE id = ?", budget_cents, session["user_id"])
 
+        flash("Budget saved successfully.", "success")
         return redirect("/budget")
     else:
         current_month = datetime.now().strftime("%Y-%m")
@@ -299,23 +325,30 @@ def settings():
             phone = request.form.get("phone", "").strip()
 
             if not first_name or not last_name or not email:
-                return apology("Please ensure all required fields are filled in", 400)
+                flash("Please ensure all required fields are filled in.", "error")
+                return redirect("/settings")
 
             email = check_email(email)
 
             if not email:
-                return apology("Please enter a valid email address", 400)
+                flash("Please enter a valid email address.", "error")
+                return redirect("/settings")
 
             existing_email = db.execute("SELECT id FROM users WHERE email = ? AND id != ?", email, session["user_id"])
 
             if existing_email:
-                return apology("Email address is already in use", 400)
+                flash("Email address is already in use.", "error")
+                return redirect("/settings")
 
             if phone and not check_phone(phone):
-                return apology("Please enter a valid phone number", 400)
+                flash("Please enter a valid phone number", "error")
+                return redirect("/settings")
 
             db.execute("UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ? WHERE id = ?", 
                        first_name, last_name, email, phone, session["user_id"])
+            
+            flash("User details updated successfully.", "success")
+            return redirect("/settings")
         elif form_type == "password":
             # Security
             current_password = request.form.get("current-password", "")
@@ -323,21 +356,26 @@ def settings():
             new_confirmation = request.form.get("confirm-password", "")
 
             if not current_password or not new_password or not new_confirmation:
-                return apology("Please ensure all fields are filled in", 400)
+                flash("Please ensure all fields are filled in.", "error")
+                return redirect("/settings")
 
             password = db.execute("SELECT password_hash FROM users WHERE id = ?", session["user_id"])[0]["password_hash"]
 
             if not check_password_hash(password, current_password):
-                return apology("Current password is incorrect", 400)
+                flash("Current password is incorrect.", "error")
+                return redirect("/settings")
 
             if new_password != new_confirmation:
-                return apology("Passwords do not match", 400)
+                flash("Passwords do not match.", "error")
+                return redirect("/settings")
 
             db.execute("UPDATE users SET password_hash = ? WHERE id = ?", generate_password_hash(new_password), session["user_id"])
-        else:
-            return apology("Invalid settings request", 400)
 
-        return redirect("/settings")
+            flash("Password updated successfully.", "success")
+            return redirect("/settings")
+        else:
+            flash("Invalid settings request.", "error")
+            return redirect("/settings")
     else:
         user = db.execute("SELECT * FROM users WHERE id = ?", session["user_id"])[0]
         

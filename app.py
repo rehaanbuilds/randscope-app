@@ -157,7 +157,7 @@ def index():
         budget_progress_width = 0
         budget_status = "safe"
     
-    recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC", 
+    recent_transactions = db.execute("SELECT description, category, type, amount_cents, date FROM transactions where user_id = ? ORDER BY date DESC, id DESC LIMIT 10", 
                                      session["user_id"])
     
     return render_template("index.html", income_cents=income_cents, expenses_cents=expenses_cents, balance_cents=balance_cents, 

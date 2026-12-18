@@ -159,12 +159,24 @@ img {
 }
 
 /* Layout template */
+.app-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-page .main-content.main-content.dashboard-layout,
+.app-page .metrics,
+.app-page .transactions,
+.app-page .metrics-content {
+    min-height: 0;
+}
 
 .app-page .container {
     display: grid;
     grid-template-columns: 1fr 4fr;
-    grid-template-rows: 1fr 5fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 5fr);
     height: 100vh;
+    overflow: hidden;
 }
 
 .app-page .icon {
@@ -262,6 +274,9 @@ img {
 .app-page .main-content {
     background-color: var(--background);
     padding: 30px 20px;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
 }
 
 .app-page .main-content p{
@@ -280,20 +295,25 @@ img {
     color: var(--charcoal);
 }
 
-.app-page .metrics {
-    grid-row: 1 / -1;
-}
-
 .app-page .metrics, .app-page .transactions {
     display: grid;
-    grid-template-rows: max-content 1fr;
     row-gap: 15px;
+}
+
+.app-page .metrics {
+    grid-template-rows: max-content 1fr;
+}
+
+.app-page .transactions {
+    grid-template-rows: max-content minmax(0, 1fr) max-content;
+    min-height: 0;
 }
 
 .app-page .metrics-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    align-content: start;
     gap: 25px;
 }
 
@@ -348,7 +368,7 @@ img {
     flex-direction: column;
     gap: 15px;
     border-radius: 8px;
-    padding: 30px;
+    padding: 20px 30px;
     box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
     overflow: hidden;
     min-height: 0;
@@ -359,7 +379,7 @@ img {
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 12px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #dadada;
 }
 

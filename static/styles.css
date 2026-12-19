@@ -421,6 +421,16 @@ table td {
     border-bottom: 1px solid #dadada;
 }
 
+.transaction-amount.income {
+    color: green;
+    font-weight: 600;
+}
+
+.transaction-amount.expense {
+    color: tomato;
+    font-weight: 600;
+}
+
 .action-cell {
     width: 1%;
     white-space: nowrap;

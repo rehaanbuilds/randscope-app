@@ -41,7 +41,7 @@
                             data-description="{{ row.description }}"
                             data-category="{{ row.category }}"
                             data-type="{{ row.type }}"
-                            data-amount="{{ '%2.f' | format(row.amount_cents / 100) }}">Edit</button>
+                            data-amount="{{ '%.2f' | format(row.amount_cents / 100) }}">Edit</button>
 
                             <button class="delete-button"
                             data-delete-transaction

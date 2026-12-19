@@ -184,6 +184,46 @@ MAX_AMOUNT_CENTS = 9_223_372_036_854_775_807
 @login_required
 def transactions():
     if request.method == "POST":
+        action = request.form.get("transaction-action", "add")
+        transaction_id = request.form.get("transaction-id", type=int)
+
+        # Delete transaction
+        if action == "delete":
+            if transaction_id is None:
+                flash("Invalid transaction.", "error")
+                return redirect("/transactions")
+
+            transaction = db.execute("SELECT id FROM transactions WHERE id = ? AND user_id = ?",
+                                     transaction_id, session["user_id"])
+
+            if not transaction:
+                flash("Transaction not found.", "error")
+                return redirect("/transactions")
+
+            db.execute("DELETE FROM transactions WHERE id = ? AND user_id = ?",
+                       transaction_id, session["user_id"])
+
+            flash("Transaction deleted successfully.", "success")
+            return redirect("/transactions")
+
+        # Check if action is valid
+        if action not in ["add", "edit"]:
+            flash("Invalid transaction action.", "error")
+            return redirect("/transactions")
+
+        # Check if transaction exists and belongs to the logged in user when editing
+        if action == "edit":
+            if transaction_id is None:
+                flash("Invalid transaction.", "error")
+                return redirect("/transactions")
+
+            transaction = db.execute("SELECT id FROM transactions WHERE id = ? AND user_id = ?",
+                                     transaction_id, session["user_id"])
+
+            if not transaction:
+                flash("Transaction not found.", "error")
+                return redirect("/transactions")
+
         description = request.form.get("description", "").strip()
         transaction_type = request.form.get("type", "").strip()
         amount = request.form.get("amount", "").strip()
@@ -234,11 +274,16 @@ def transactions():
         except ValueError:
             flash("Please enter a valid date.", "error")
             return redirect("/transactions")
-        
-        db.execute("INSERT INTO transactions (user_id, description, type, amount_cents, category, date) VALUES (?, ?, ?, ?, ?, ?)",
-                   session["user_id"], description, transaction_type, amount_cents, category, date)
 
-        flash("Transaction added successfully.", "success")
+        if action == "edit":
+            db.execute("UPDATE transactions SET description = ?, type = ?, amount_cents = ?, category = ?, date = ? WHERE id = ? AND user_id = ?",
+                                description, transaction_type, amount_cents, category, date, transaction_id, session["user_id"])
+            flash("Transaction updated successfully.", "success")
+        else:
+            db.execute("INSERT INTO transactions (user_id, description, type, amount_cents, category, date) VALUES (?, ?, ?, ?, ?, ?)",
+                    session["user_id"], description, transaction_type, amount_cents, category, date)
+            flash("Transaction added successfully.", "success")
+
         return redirect("/transactions")
     else:
         rows = db.execute("SELECT * FROM transactions WHERE user_id = ? ORDER BY date DESC, id DESC", session["user_id"])

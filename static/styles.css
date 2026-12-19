@@ -444,14 +444,14 @@ table td {
 }
 
 .action-buttons .delete-button {
-    background-color: var(--gold);
+    background-color: tomato;
 }
 
 /* Transaction and Budget Dialog */
 
-
 #transaction-dialog,
-#budget-dialog {
+#budget-dialog,
+#delete-transaction-dialog {
     width: min(90%, 480px);
     border: none;
     border-radius: 12px;
@@ -462,13 +462,15 @@ table td {
 }
 
 #transaction-dialog h2,
-#budget-dialog h2 {
+#budget-dialog h2,
+#delete-transaction-dialog h2 {
     color: var(--primary-blue);
     margin-bottom: 25px;
 }
 
 #transaction-dialog form,
-#budget-dialog form {
+#budget-dialog form,
+#delete-transaction-dialog form {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -522,6 +524,10 @@ table td {
 .dialog-actions button[type="submit"] {
     background-color: var(--primary-blue);
     color: white;
+}
+
+#delete-transaction-dialog .dialog-actions button[type="submit"] {
+    background-color: tomato;
 }
 
 .dialog-actions button[data-dialog-close] {

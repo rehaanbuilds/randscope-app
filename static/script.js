@@ -6,6 +6,17 @@ openButtons.forEach(button => {
     const dialog = document.getElementById(dialogId);
 
     button.addEventListener("click", () => {
+        if (dialogId === "transaction-dialog") {
+            const form = dialog.querySelector("form");
+
+            form.reset();
+
+            document.getElementById("transaction-dialog-title").textContent = "Add Transaction";
+            document.getElementById("transaction-action").value = "add";
+            document.getElementById("transaction-id").value = "";
+            document.getElementById("submit-transaction").textContent = "Add Transaction";
+        }
+
         dialog.showModal();
     });
 });
@@ -18,6 +29,42 @@ closeButtons.forEach(button => {
 
     button.addEventListener("click", () => {
         dialog.close();
+    });
+});
+
+// Edit transactions
+const editButtons = document.querySelectorAll("[data-edit-transaction]");
+
+editButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const dialog = document.getElementById("transaction-dialog");
+
+        document.getElementById("transaction-dialog-title").textContent = "Edit Transaction";
+        document.getElementById("transaction-action").value = "edit";
+        document.getElementById("transaction-id").value = button.dataset.id;
+
+        document.getElementById("description").value = button.dataset.description;
+        document.getElementById("type").value = button.dataset.type;
+        document.getElementById("amount").value = button.dataset.amount;
+        document.getElementById("category").value = button.dataset.category;
+        document.getElementById("date").value = button.dataset.date;
+
+        document.getElementById("submit-transaction").textContent = "Save Changes";
+
+        dialog.showModal();
+    });
+});
+
+// Delete transactions
+const deleteButtons = document.querySelectorAll("[data-delete-transaction]");
+
+deleteButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const dialog = document.getElementById("delete-transaction-dialog");
+
+        document.getElementById("delete-transaction-id").value = button.dataset.id;
+
+        dialog.showModal();
     });
 });
 
